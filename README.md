@@ -29,9 +29,9 @@ O **DSK - Gestão de Custo** ajuda motoristas parceiros a saber, rota por rota, 
 - [Tecnologias](#-tecnologias)
 - [Como executar (XAMPP)](#-como-executar-xampp)
 - [Acesso inicial](#-acesso-inicial)
-- [Administração](#-administração)
-- [Estrutura do projeto](#-estrutura-do-projeto)
-- [Segurança](#-segurança)
+- [Administração](#️-administração)
+- [Estrutura do projeto](#️-estrutura-do-projeto)
+- [Segurança](#️-segurança)
 
 ## ✨ Funcionalidades
 
