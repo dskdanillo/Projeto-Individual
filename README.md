@@ -5,7 +5,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.2+">
   <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL 8">
-  <img src="https://img.shields.io/badge/Bootstrap-4.6-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap 4.6">
+  <img src="https://img.shields.io/badge/Bootstrap-4.6.2-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap 4.6.2">
   <img src="https://img.shields.io/badge/JavaScript-ES5-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/OpenStreetMap-Mapas-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white" alt="OpenStreetMap">
   <img src="https://img.shields.io/badge/Leaflet-1.9.4-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet">
@@ -57,21 +57,6 @@ Em **Dados pessoais**, informe o consumo médio do veículo em km/L e o preço a
   <br>
   <sub>Tela de cadastro de rotas do perfil cliente.</sub>
 </p>
-
-<!--
-  GIFS DE DEMONSTRAÇÃO
-  Grave a tela (ex.: ScreenToGif), salve em docs/img/ e remova os comentários abaixo:
-
-<p align="center">
-  <img src="docs/img/demo-distancia.gif" alt="Cálculo automático de distância e mapa" width="90%">
-  <br><sub>Distância calculada automaticamente e trajeto no mapa.</sub>
-</p>
-
-<p align="center">
-  <img src="docs/img/demo-custos.gif" alt="Lançamento de custos e lucro da rota" width="90%">
-  <br><sub>Lançamento de custos e lucro da rota.</sub>
-</p>
--->
 
 ## 📍 Cálculo automático de distância
 
@@ -176,8 +161,10 @@ dsk/
 │   └── init.sql          # schema do banco de dados
 ├── scripts/
 │   └── gerar_mensalidades.php # tarefa recorrente de geração
+├── dsk_admin/            # pacote de atualização do módulo administrativo
+│   └── LEIA-ME.txt       # instruções para aplicar o pacote
 ├── docs/
-│   └── img/              # banner, prints e GIFs do README
+│   └── img/              # banner e capturas de tela do README
 └── public/               # document root do servidor
     ├── admin/            # dashboard, clientes e financeiro
     ├── cliente/          # dashboard, dados pessoais, rotas e custos
@@ -187,7 +174,9 @@ dsk/
     └── logout.php
 ```
 
-**Tabelas do banco:** `usuarios`, `clientes`, `rotas`, `custos_rota`, `mensalidades` e `password_reset_requests`.
+Para aplicar os arquivos de `dsk_admin/` a uma instalação existente, siga as instruções em [`dsk_admin/LEIA-ME.txt`](dsk_admin/LEIA-ME.txt).
+
+**Tabelas do banco:** `usuarios`, `clientes`, `rotas`, `custos_rota`, `mensalidades`, `password_reset_requests` e `app_schema_migrations`.
 
 ## 🛡️ Segurança
 

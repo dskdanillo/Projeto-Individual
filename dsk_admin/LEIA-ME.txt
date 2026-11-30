@@ -1,64 +1,50 @@
-DSK - ÁREA ADMINISTRATIVA (clientes e financeiro)
+DSK - PACOTE DE ATUALIZAÇÃO DO MÓDULO ADMINISTRATIVO
 
-1) BANCO (MySQL Workbench, conectado como root)
-   - Para recriar do zero, abra somente db/init.sql na pasta raiz "dsk" e
-     execute o arquivo inteiro.
-   - O script apaga e recria apenas o banco projetoindividual. Não é preciso
-     apagar o banco manualmente; os demais bancos não serão alterados.
-   - O banco novo cria somente o administrador dsk.danillo@gmail.com.
-   - db/init.sql é o único script SQL. Clientes podem se cadastrar pela aplicação.
-   - Se uma versão antiga já criou a coluna pix_chave, confira com
-     SHOW COLUMNS FROM projetoindividual.clientes LIKE 'pix_chave';
-     e remova-a com ALTER TABLE projetoindividual.clientes DROP COLUMN pix_chave;
+Este diretório contém arquivos do módulo administrativo, da recuperação de senha
+e do controle de mensalidades. Use estas instruções para aplicar o pacote a uma
+instalação existente do projeto.
 
-2) ARQUIVOS
-   Copie as pastas deste pacote para dentro da pasta raiz "dsk" do projeto,
-   aceitando substituir os arquivos que já existem:
-     app/lib/admin.php            (NOVO)
-     app/lib/mensalidades.php     (NOVO)
-     app/lib/helpers.php          (alterado: cidade e telefone)
-     app/lib/auth.php             (alterado: bloqueio de conta suspensa)
-     app/lib/layout.php           (alterado: menu do admin)
-     app/lib/password_reset.php   (alterado: solicitações e senhas temporárias)
-     public/index.php             (alterado: link "Esqueci minha senha")
-     public/cadastro.php          (alterado: validação de cadastro)
-     public/recuperar-senha.php   (NOVO: solicitar recuperação de senha)
-     public/admin/dashboard.php   (substitui o anterior)
-     public/admin/recuperacoes-senha.php (NOVO: atender solicitações de recuperação)
-     public/admin/relatorio-clientes.php (NOVO)
-     public/admin/clientes.php    (NOVO)
-     public/admin/financeiro.php  (NOVO)
-     scripts/gerar_mensalidades.php (NOVO)
-     public/cliente/dados-pessoais.php (NOVO)
-     public/assets/css/style.css  (estilos administrativos)
-     public/assets/js/language.js (NOVO: seletor de idioma)
+1. ATUALIZAR UMA INSTALAÇÃO EXISTENTE
 
-   A recuperação de senha não envia mensagens por e-mail. O motorista solicita ajuda
-   pela tela de login; o administrador recebe o alerta no Dashboard e, em
-   Recuperação de senhas, gera uma senha temporária, exibida uma única vez para
-   ser compartilhada por um canal seguro. Depois de entrar, o motorista altera a
-   senha em Dados pessoais. A tabela de solicitações é criada automaticamente
-   e também consta em db/init.sql para novas instalações.
+   Faça uma cópia de segurança dos arquivos e do banco de dados antes de atualizar.
+   Copie o conteúdo das pastas app, public e scripts deste diretório para as pastas
+   correspondentes na raiz do projeto (dsk), mantendo a estrutura e substituindo
+   os arquivos existentes.
 
-   A tela Clientes permite criar, editar e excluir cadastros, alterar dados
-   pessoais e redefinir o acesso/senha. Valores e cobranças de mensalidade ficam
-   na página Financeiro, separados dos dados pessoais. Não há cálculo de comissão
-   por rota.
-   O cadastro valida cidade no formato CIDADE / UF e impede e-mail ou telefone
-   duplicado. O cliente pode editar seu cadastro em Dados pessoais depois de entrar.
-   O Financeiro registra as mensalidades da plataforma; não processa pagamentos
-   nem cobra valores de rotas. O valor padrão é R$ 29. A primeira cobrança é
-   gerada ao completar o primeiro ciclo mensal de uso, contado da data do cadastro.
-   Os próximos ciclos renovam no mesmo dia; ao cancelar antes da renovação, o sistema
-   calcula o valor proporcional pelos dias usados. Agende
-   scripts/gerar_mensalidades.php diariamente no Agendador de Tarefas do Windows
-   com C:\xampp\php\php.exe e mantenha o MySQL ligado. Pix é apenas uma forma
-   manual de marcar uma mensalidade como paga.
+   Não execute db/init.sql em um banco existente: esse script apaga e recria o
+   banco projetoindividual, removendo todos os dados armazenados nele.
 
-3) RODAR (igual antes)
+2. INSTALAÇÃO NOVA
+
+   Para criar um banco do zero, abra db/init.sql, localizado na raiz do projeto,
+   no MySQL Workbench conectado como root e execute o arquivo. O script recria
+   somente o banco projetoindividual e cria a conta administrativa inicial
+   dsk.danillo@gmail.com. Altere a senha de demonstração antes de publicar o sistema.
+   Clientes podem se cadastrar pela aplicação.
+
+3. EXECUTAR O PROJETO
+
+   Com Apache e MySQL iniciados no XAMPP, execute na raiz do projeto:
+
    C:\xampp\php\php.exe -S 127.0.0.1:8000 -t public
-   A conta administrativa é criada durante a instalação com uma senha de
-   demonstração. Substitua-a por uma senha segura antes de publicar o sistema.
 
-Observação: db/init.sql apaga os dados existentes em projetoindividual e
-recria o banco. Os dados atuais são apenas testes, então podem ser descartados.
+   Acesse http://127.0.0.1:8000.
+
+4. RECURSOS DO PACOTE
+
+   - A recuperação de senha é solicitada na tela de login. O administrador recebe
+     um alerta no Dashboard e gera uma senha temporária, exibida uma única vez para
+     compartilhamento por um canal seguro. Depois de entrar, o cliente altera a
+     senha em Dados pessoais. O sistema não envia e-mails de recuperação.
+   - A área Clientes permite criar, editar e excluir cadastros, atualizar dados,
+     redefinir senhas e alterar o status das contas. Cidade deve ser informada no
+     formato CIDADE / UF; e-mail e telefone não podem se repetir.
+   - A página Financeiro controla as mensalidades de uso da plataforma. O valor
+     padrão é R$ 29. A primeira cobrança é gerada ao fim do primeiro ciclo mensal,
+     contado da data do cadastro; os ciclos seguintes renovam nessa data. Em caso
+     de cancelamento antes da renovação, é calculada a cobrança proporcional aos
+     dias utilizados. O sistema registra pagamentos confirmados pela administração,
+     mas não processa pagamentos nem cobra valores de rotas.
+   - Pix é registrado somente como forma de pagamento. O script
+     scripts/gerar_mensalidades.php deve ser agendado diariamente no Agendador de
+     Tarefas do Windows, com o MySQL ligado.
