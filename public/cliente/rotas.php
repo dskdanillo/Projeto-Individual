@@ -122,7 +122,7 @@ app_header($u, 'Rotas', 'Cadastre, edite e acompanhe os trajetos e valores', 'ro
       <i class="bi bi-check-circle-fill return-option__check" aria-hidden="true"></i>
     </label>
 
-    <div class="form-row align-items-end">
+    <div class="form-row">
       <div class="form-group col-6 col-md-3">
         <label class="form-label" for="km">Distância de ida (km)</label>
         <input type="text" inputmode="decimal" class="form-control" id="km" name="km" placeholder="Automático ou digite" value="<?= $editing ? h(number_format((float)$formData['km'], 2, ',', '.')) : '' ?>" required>
@@ -134,6 +134,10 @@ app_header($u, 'Rotas', 'Cadastre, edite e acompanhe os trajetos e valores', 'ro
       <div class="form-group col-6 col-md-3">
         <label class="form-label" for="data_rota">Data</label>
         <input type="date" class="form-control" id="data_rota" name="data_rota" value="<?= h($formData['data_rota']) ?>">
+        <div class="mt-2">
+          <button type="submit" class="btn btn-accent px-4" style="height:46px;"><i class="bi bi-check2-circle"></i> <?= $editing ? 'Atualizar rota' : 'Salvar rota' ?></button>
+          <?php if ($editing): ?><a href="/cliente/rotas.php" class="btn btn-outline-dsk ml-2" style="height:46px;padding:.65rem 1rem;">Cancelar</a><?php endif; ?>
+        </div>
       </div>
       <div class="form-group col-6 col-md-3">
         <label class="form-label">Distância total</label>
@@ -143,8 +147,6 @@ app_header($u, 'Rotas', 'Cadastre, edite e acompanhe os trajetos e valores', 'ro
       </div>
     </div>
 
-    <button type="submit" class="btn btn-accent px-4" style="height:46px;"><i class="bi bi-check2-circle"></i> <?= $editing ? 'Atualizar rota' : 'Salvar rota' ?></button>
-    <?php if ($editing): ?><a href="/cliente/rotas.php" class="btn btn-outline-dsk ml-2" style="height:46px;padding:.65rem 1rem;">Cancelar</a><?php endif; ?>
   </form>
 </div>
 
