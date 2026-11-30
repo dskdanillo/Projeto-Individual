@@ -115,7 +115,7 @@ flowchart LR
 1. Com o MySQL iniciado, acesse **http://localhost/phpmyadmin** (ou use o MySQL Workbench).
 2. Importe/execute somente o arquivo `db/init.sql`.
 
-> ⚠️ O script apaga e recria **apenas** o banco `projetoindividual`, com todas as tabelas, o usuário do banco `dsk` e a conta de administrador. Outros bancos não são alterados, e os dados de teste desse banco são apagados.
+> ⚠️ O script apaga e recria **apenas** o banco `projetoindividual`, com todas as tabelas, o usuário do banco `dsk` e a conta de administrador. Outros bancos não são alterados; todos os dados existentes em `projetoindividual` são removidos.
 
 Se os dados de conexão forem diferentes, defina `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASS` no ambiente do PHP. Padrões: `127.0.0.1`, `projetoindividual`, `dsk` e `dsk123`.
 
