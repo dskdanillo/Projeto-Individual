@@ -140,16 +140,12 @@ O menu do administrador tem **Dashboard**, **Clientes**, **Recuperação de senh
 
 ### Ativar a geração automática no Windows (XAMPP)
 
-A geração recorrente depende do Agendador de Tarefas do Windows e do MySQL estar ligado. Crie uma tarefa diária, por exemplo às 08:00:
+Para gerar cobranças de mensalidade automaticamente, crie uma tarefa diária no **Agendador de Tarefas**:
 
-1. Abra **Agendador de Tarefas** e escolha **Criar Tarefa Básica**.
-2. Selecione o gatilho **Diariamente**.
-3. Como ação, selecione **Iniciar um programa**.
-4. Em **Programa/script**, informe `C:\xampp\php\php.exe`.
-5. Em **Adicionar argumentos**, informe `"C:\xampp\htdocs\projeto individual 3.0\dsk\scripts\gerar_mensalidades.php"` (com aspas e ajustado para a pasta onde o projeto está instalado).
-6. Salve a tarefa e mantenha o MySQL do XAMPP ligado no horário escolhido. Se o computador ficar desligado, habilite a opção para executar a tarefa assim que possível após o horário agendado.
+- **Programa:** `C:\xampp\php\php.exe`
+- **Argumentos:** `"C:\xampp\htdocs\projeto individual 3.0\dsk\scripts\gerar_mensalidades.php"` (ajuste o caminho para a pasta do projeto).
 
-O script é idempotente: pode rodar diariamente sem duplicar mensalidades. Ele cria as cobranças dos ciclos de uso que terminaram até a data da execução. Em meses sem o dia original (por exemplo, um cadastro no dia 31 em fevereiro), a renovação ocorre no último dia do mês; nos meses seguintes, volta ao dia original. Os pagamentos são confirmados manualmente em **Financeiro**; o sistema não processa pagamentos.
+Mantenha o MySQL do XAMPP ligado. O script não duplica cobranças; os pagamentos continuam sendo confirmados manualmente em **Financeiro**.
 
 ## 🗂️ Estrutura do projeto
 
