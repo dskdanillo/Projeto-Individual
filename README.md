@@ -117,7 +117,7 @@ flowchart LR
 
 > ⚠️ O script apaga e recria **apenas** o banco `projetoindividual`, com todas as tabelas, o usuário do banco `dsk` e a conta de administrador. Outros bancos não são alterados; todos os dados existentes em `projetoindividual` são removidos.
 
-Se os dados de conexão forem diferentes, defina `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASS` no ambiente do PHP. Padrões: `127.0.0.1`, `projetoindividual`, `dsk` e `dsk123`.
+Se os dados de conexão forem diferentes, defina `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASS` no ambiente do PHP. Padrões: `127.0.0.1`, `projetoindividual` e `dsk`; configure `DB_PASS` com a senha do usuário MySQL criado pelo script de instalação.
 
 ### Recuperar senha pelo administrador
 
