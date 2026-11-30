@@ -43,6 +43,7 @@ function theme_switch(bool $inline = false): string
       <button type="button" data-theme-btn="light" title="Tema claro"><i class="bi bi-sun-fill"></i></button>
       <label class="language-switch">
         <span class="sr-only">Idioma</span>
+        <i class="bi bi-globe2 language-icon" aria-hidden="true"></i>
         <select data-language-select aria-label="Idioma">
           <option value="pt">Português</option>
           <option value="en">English</option>
@@ -74,6 +75,8 @@ function app_header(array $user, string $title, string $subtitle, string $active
 {
     html_head($title);
     $papel = $user['perfil'] === 'admin' ? 'Administrador' : 'Motorista parceiro';
+    $dashboardHref = $user['perfil'] === 'admin' ? '/admin/dashboard.php' : '/cliente/dashboard.php';
+    $homeLabel = $user['perfil'] === 'admin' ? 'Início do administrador' : 'Início do cliente';
     ?>
 <div class="sidebar-backdrop" id="backdrop"></div>
 <div class="app-shell">
@@ -92,7 +95,7 @@ function app_header(array $user, string $title, string $subtitle, string $active
     </nav>
     <div class="sidebar-foot">
       <div class="user-chip">
-        <div class="av"><?= h(mb_strtoupper(mb_substr($user['nome'], 0, 1))) ?></div>
+        <div class="av"><?php if ($user['perfil'] === 'admin'): ?><i class="bi bi-shield-lock-fill" aria-hidden="true"></i><?php else: ?><?= h(mb_strtoupper(mb_substr($user['nome'], 0, 1))) ?><?php endif; ?></div>
         <div style="min-width:0;">
           <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?= h($user['nome']) ?></div>
           <div style="font-size:11px;color:var(--text-faint);"><?= h($papel) ?></div>
@@ -117,12 +120,10 @@ function app_header(array $user, string $title, string $subtitle, string $active
       </div>
     </div>
     <?= flash_render() ?>
-    <?php if ($user['perfil'] === 'cliente'): ?>
     <div class="page-shortcuts" aria-label="Navegação da página">
-      <a href="/cliente/dashboard.php" class="page-shortcut" title="Início do cliente" aria-label="Início do cliente"><i class="bi bi-house-fill"></i></a>
-      <button type="button" class="page-shortcut" data-history-back data-fallback="/cliente/dashboard.php" title="Voltar à página anterior" aria-label="Voltar à página anterior"><i class="bi bi-arrow-left"></i></button>
+      <a href="<?= h($dashboardHref) ?>" class="page-shortcut" title="<?= h($homeLabel) ?>" aria-label="<?= h($homeLabel) ?>"><i class="bi bi-house-fill"></i></a>
+      <button type="button" class="page-shortcut" data-history-back data-fallback="<?= h($dashboardHref) ?>" title="Voltar à página anterior" aria-label="Voltar à página anterior"><i class="bi bi-arrow-left"></i></button>
     </div>
-    <?php endif; ?>
 <?php
 }
 

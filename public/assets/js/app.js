@@ -18,7 +18,7 @@
   }
 
   document.querySelectorAll('[data-history-back]').forEach(function (button) {
-    var storageKey = 'dsk_client_navigation';
+    var storageKey = 'dsk_app_navigation';
     var currentUrl = window.location.pathname + window.location.search;
     var isEditing = new URLSearchParams(window.location.search).has('editar');
     var navigation = JSON.parse(window.sessionStorage.getItem(storageKey) || '[]');
